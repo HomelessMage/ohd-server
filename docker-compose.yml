@@ -1,0 +1,28 @@
+services:
+  ohd:
+    build: .
+    image: ohd-server:latest
+    container_name: ohd-server
+    restart: unless-stopped
+    # Give the UE4 server time to flush/shutdown cleanly on `compose down`.
+    stop_grace_period: 30s
+    env_file: .env
+    ports:
+      # host:container  — NOTE: do NOT bind to 127.0.0.1 if you want the
+      # server to be reachable / show up in the in-game browser for others.
+      - "${GAME_PORT:-7777}:${GAME_PORT:-7777}/udp"
+      - "${GAME_PORT_PLUS1:-7778}:${GAME_PORT_PLUS1:-7778}/udp"
+      - "${QUERY_PORT:-27005}:${QUERY_PORT:-27005}/udp"
+      - "${QUERY_PORT_PLUS1:-27006}:${QUERY_PORT_PLUS1:-27006}/udp"
+      # RCON (TCP) — deliberately bound to localhost; reach it over an SSH
+      # tunnel. Drop the 127.0.0.1: prefix only if you must expose it.
+      - "127.0.0.1:${RCON_PORT:-7779}:${RCON_PORT:-7779}/tcp"
+    volumes:
+      # Whole game install (≈7 GB) lives in a named volume, so the ~7 GB
+      # download happens once and survives container recreation.
+      - ohd-data:/home/steam/ohd
+      # Server config is bind-mounted so you can edit it from the host.
+      - ./config:/home/steam/ohd/HarshDoorstop/Saved/Config/LinuxServer
+
+volumes:
+  ohd-data:

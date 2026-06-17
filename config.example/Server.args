@@ -1,0 +1,28 @@
+# OHD launch line. Edit by hand; lines starting with # and blank lines are
+# skipped, everything else is joined into one command line.
+#
+# Do NOT put -Port / -QueryPort here — entrypoint.sh appends them from .env so
+# they always match the docker port mappings.
+#
+# First entry is the boot map + URL options (?key=value, no spaces around ?).
+# Rotation afterwards follows MapCycle.cfg; these URL options apply to EVERY
+# map in the cycle. For a stock/vanilla rotation, leave out ?Game= and the
+# faction overrides so each map uses its own era-appropriate defaults.
+
+Jaziira?MaxPlayers=64?MinPlayers=0
+
+-SteamServerName="My OHD Server"
+-DisableRCON
+-log
+
+# Useful extras (see README / server docs):
+#   ?Game=/Path/Core/BP_HDGame_X.BP_HDGame_X_C   gamemode (often from a mod)
+#   ?BluforFaction=BP_HDFactionInfo_X            BLUFOR faction
+#   ?OpforFaction=BP_HDFactionInfo_Y             OPFOR faction
+#   ?BluforNumBots=0?OpforNumBots=0              bot counts per team
+#   ?BluforNumTickets=1000?OpforNumTickets=1000  tickets per team
+#   ?bBotAutofill                               top up teams with bots
+#   ?DisableKitRestrictions                     no kit/class limits
+#   -EnableRCON -RCONPort=7779 -RCONPassword=secret
+#
+# Tip: ./list-mods.sh prints every map and faction ID available in your mods.

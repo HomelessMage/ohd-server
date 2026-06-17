@@ -1,0 +1,12 @@
+# Live runtime server config (bind-mounted; the game rewrites files here).
+# Templates live in config.example/ — copy them to config/ on first setup.
+/config/
+
+# Local environment (copy from .env.example).
+/.env
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
